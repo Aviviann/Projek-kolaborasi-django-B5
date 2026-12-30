@@ -19,6 +19,7 @@ class Post(models.Model):
 
     created_date = models.DateTimeField(default=timezone.now)
     published_date = models.DateTimeField(blank=True, null=True)
+    header_image = models.ImageField(upload_to='post_images/', blank=True, null=True)
 
     def publish(self):
         self.published_date = timezone.now()
