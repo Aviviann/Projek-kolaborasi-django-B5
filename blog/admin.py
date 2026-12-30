@@ -12,3 +12,9 @@ class CommentAdmin(admin.ModelAdmin):
     list_display = ('author', 'post', 'created_date', 'approved_comment')
     list_filter = ('approved_comment', 'created_date')
     search_fields = ('author', 'text')
+    ordering = ('-created_date',)
+    actions = ['approve_comments']
+
+    @admin.action(description='Setujui komentar yang dipilih')
+    def approve_comments(self, request, queryset):
+        queryset.update(approved_comment=True)
